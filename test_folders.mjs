@@ -134,6 +134,8 @@ check('D1 有 照片/beach.jpg', dbRows.some(r => r.filename === '照片/beach.j
 res = await worker.fetch(new Request(BASE + '/widgets/' + encodeURIComponent('照片/beach.jpg')), env);
 check('能取到文件夹里的文件', res.status === 200 && (await res.text()) === 'beach');
 check('取文件不缓存：/widgets/ 返回 no-store（同名覆盖后预览立即是新版，浏览器与边缘节点都不存旧版）', res.headers.get('Cache-Control') === 'no-store');
+res = await worker.fetch(new Request(BASE + '/download/' + encodeURIComponent('照片/beach.jpg')), env);
+check('下载文件夹里的文件：Content-Disposition 只有短名（不带文件夹前缀）', res.headers.get('Content-Disposition') === 'attachment; filename="beach.jpg"', 'got ' + res.headers.get('Content-Disposition'));
 
 // T5: nested folder + upload
 console.log('T5 嵌套文件夹');
@@ -145,6 +147,8 @@ fd2.append('folder', '照片/海滩');
 res = await worker.fetch(new Request(BASE + '/api/upload', { method: 'POST', headers: AUTH, body: fd2 }), env);
 check('嵌套上传 200', res.status === 200, 'got ' + res.status);
 check('KV 有 照片/海滩/sand.txt', store.has('照片/海滩/sand.txt'));
+res = await worker.fetch(new Request(BASE + '/download/' + encodeURIComponent('照片/海滩/sand.txt')), env);
+check('下载嵌套文件夹里的文件：Content-Disposition 只有短名', res.headers.get('Content-Disposition') === 'attachment; filename="sand.txt"', 'got ' + res.headers.get('Content-Disposition'));
 
 // T6: move root file into folder
 console.log('T6 移动文件进文件夹');

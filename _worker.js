@@ -19,7 +19,7 @@ export default {
 
       const headers = new Headers();
       if (isDownloadRoute) {
-        headers.set('Content-Disposition', `attachment; filename="${filename}"`);
+        headers.set('Content-Disposition', `attachment; filename="${filename.split('/').pop()}"`);
         headers.set('Content-Type', 'application/octet-stream');
       } else {
         headers.set('Content-Type', getContentType(filename));
@@ -1482,7 +1482,8 @@ function getAdminHTML() {
           const res = await fetch('/download/' + encPath(filename));
           if (!res.ok) { alert('下载失败'); return; }
           const blob = await res.blob();
-          const file = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+          const base = filename.split('/').pop();
+          const file = new File([blob], base, { type: blob.type || 'application/octet-stream' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({ files: [file] });
             return;
@@ -1490,7 +1491,7 @@ function getAdminHTML() {
           const objUrl = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = objUrl;
-          a.download = filename;
+          a.download = base;
           document.body.appendChild(a);
           a.click();
           a.remove();
