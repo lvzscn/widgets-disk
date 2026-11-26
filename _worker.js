@@ -1203,7 +1203,13 @@ function getAdminHTML() {
         enterFolder(encodeURIComponent(d.full));
       });
 
-      function encPath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+      function encPath(p) {
+        return p.split('/').map(function (s) {
+          return Array.from(s).map(function (ch) {
+            return ch.codePointAt(0) < 128 ? encodeURIComponent(ch) : ch;
+          }).join('');
+        }).join('/');
+      }
 
       function copyLink(full) {
         const url = location.origin + '/widgets/' + encPath(full);
