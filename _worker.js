@@ -104,6 +104,27 @@ export default {
     // API: 获取文件列表
     if (method === 'GET' && path === '/api/files') {
       await ensureLastOpenedColumn(env.FILE_DB);
+      {
+        const all0 = await listAllFiles(env.FILE_DB);
+        const rootFiles = all0.filter(function (f) { return f.filename.indexOf('/') === -1; });
+        for (const f of rootFiles) {
+          const newName = '未分类/' + f.filename;
+          const content = await env.FILE_KV.get(f.filename, { type: 'arrayBuffer' });
+          if (content !== null) await env.FILE_KV.put(newName, content);
+          await env.FILE_DB.prepare(
+            "INSERT OR REPLACE INTO files (filename, size, upload_time, last_opened) VALUES (?, ?, ?, ?)"
+          ).bind(newName, f.size, f.upload_time, f.last_opened || null).run();
+          await env.FILE_KV.delete(f.filename);
+          await env.FILE_DB.prepare("DELETE FROM files WHERE filename = ?").bind(f.filename).run();
+        }
+        const hasUncat = all0.some(function (f) { return f.filename.indexOf('未分类/') === 0; }) || rootFiles.length > 0;
+        if (!hasUncat) {
+          await env.FILE_KV.put('未分类/.keep', new ArrayBuffer(0));
+          await env.FILE_DB.prepare(
+            "INSERT OR REPLACE INTO files (filename, size) VALUES (?, ?)"
+          ).bind('未分类/.keep', 0).run();
+        }
+      }
       const { results } = await env.FILE_DB.prepare("SELECT * FROM files ORDER BY upload_time DESC").all();
       return Response.json(results);
     }
@@ -115,7 +136,7 @@ export default {
       if (!file) return new Response('No file uploaded', { status: 400 });
 
       const folderRaw = (formData.get('folder') || '').toString().trim();
-      let folder = '';
+      let folder = '未分类';
       if (folderRaw) {
         folder = normalizeFolderPath(folderRaw);
         if (folder === null) return new Response('文件夹路径无效', { status: 400 });
@@ -895,7 +916,8 @@ function getAdminHTML() {
           return { name: fname, full: full, count: count };
         });
         let outFiles = files;
-        if (!currentPath && currentFilter === 'all') {
+        if (!currentPath && !searchQuery) outFiles = [];
+        if (!currentPath && searchQuery) {
           outFiles = allFilesCache.filter(function (f) { return f.filename.slice(-6) !== '/.keep'; })
             .map(function (f) { return { name: f.filename.slice(f.filename.lastIndexOf('/') + 1), full: f.filename, size: f.size, time: f.upload_time }; });
         }
