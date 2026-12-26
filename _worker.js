@@ -440,9 +440,9 @@ function getAdminHTML() {
       .search-wrap input::placeholder { color: #6b7280; }
 
       /* 品牌与用量 */
-      .brand-row { display: flex; justify-content: space-between; align-items: flex-end; margin: 20px 4px 0; flex-shrink: 0; }
+      .brand-row { display: flex; justify-content: space-between; align-items: center; margin: 20px 4px 0; flex-shrink: 0; }
       .refresh-btn { background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; }
-      .refresh-btn svg { width: 20px; height: 20px; }
+      .refresh-btn img { width: 30px; height: 30px; border-radius: 8px; display: block; }
       .brand { font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
       .brand svg { width: 20px; height: 20px; color: #ff5a3c; flex-shrink: 0; }
       .usage { font-size: 12px; color: #6b7280; margin-top: 4px; }
@@ -464,7 +464,7 @@ function getAdminHTML() {
       .crumbs .crumb-now { color: #111827; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
 
       /* 滚动内容区 */
-      .scroll-area { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: none; padding-bottom: 104px; }
+      .scroll-area { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: none; margin: 0 -24px; padding: 0 24px 104px; box-sizing: border-box; }
       .sec-title { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 700; color: #111827; margin: 16px 2px 9px; }
       .sec-title .sec-more { font-size: 13px; font-weight: 500; color: #9ca3af; cursor: pointer; }
 
@@ -650,7 +650,7 @@ function getAdminHTML() {
           <div class="brand">File Disk</div>
           <div class="usage" id="usageLine"></div>
         </div>
-        <button class="refresh-btn" onclick="window.location.reload()" title="刷新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+        <button class="refresh-btn" onclick="window.location.reload()" title="刷新"><img src="/icon-192.png?v=892bc065f8" alt="刷新"></button>
       </div>
       <div class="chips" id="chips">
         <button class="chip active" data-filter="all" onclick="setFilter('all')">全部</button>
