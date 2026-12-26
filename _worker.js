@@ -431,7 +431,7 @@ function getAdminHTML() {
       html { overscroll-behavior: none; }
       body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f7f7f8; margin: 0; padding: 0; color: #1f2937; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
       input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
-      .app { max-width: 560px; margin: 0 auto; width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 6px 0 16px; box-sizing: border-box; }
+      .app { max-width: 560px; margin: 0 auto; width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 24px 0 24px; box-sizing: border-box; }
 
       /* 搜索条 */
       .search-wrap { flex-shrink: 0; display: flex; align-items: center; background: #e6ebf2; border-radius: 999px; padding: 0 16px; }
@@ -441,6 +441,8 @@ function getAdminHTML() {
 
       /* 品牌与用量 */
       .brand-row { display: flex; justify-content: space-between; align-items: flex-end; margin: 20px 4px 0; flex-shrink: 0; }
+      .refresh-btn { background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; }
+      .refresh-btn svg { width: 20px; height: 20px; }
       .brand { font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
       .brand svg { width: 20px; height: 20px; color: #ff5a3c; flex-shrink: 0; }
       .usage { font-size: 12px; color: #6b7280; margin-top: 4px; }
@@ -467,7 +469,7 @@ function getAdminHTML() {
       .sec-title .sec-more { font-size: 13px; font-weight: 500; color: #9ca3af; cursor: pointer; }
 
       /* 最近文件大卡 */
-      .recent-card { background: linear-gradient(135deg, #7db9f2, #4a90e2); border-radius: 16px; padding: 13px 16px; color: #ffffff; position: relative; overflow: hidden; cursor: pointer; margin: 0 10px 0 0; }
+      .recent-card { background: linear-gradient(135deg, #7db9f2, #4a90e2); border-radius: 16px; padding: 13px 16px; color: #ffffff; position: relative; overflow: hidden; cursor: pointer; margin: 0; }
       .recent-card .rc-icon { opacity: 0.85; color: #ffffff; }
       .recent-card .rc-icon svg { width: 26px; height: 26px; }
       .recent-card .rc-name { font-size: 18px; font-weight: 800; margin-top: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -484,7 +486,7 @@ function getAdminHTML() {
       .rc-item-sub { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 2px; }
 
       /* 文件夹卡片 */
-      .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 10px 0 0; }
+      .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
       .folder-card { border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 48px; box-sizing: border-box; position: relative; }
       .folder-card .fc-icon { flex-shrink: 0; color: #ffffff; display: flex; }
       .folder-card .fc-icon svg { width: 20px; height: 20px; }
@@ -507,7 +509,7 @@ function getAdminHTML() {
       .folder-actions button { flex: 1; border: 1px solid #e5e7eb; background: #ffffff; border-radius: 12px; padding: 10px; font-size: 14px; font-weight: 600; color: #374151; cursor: pointer; }
 
       /* 文件行 */
-      .file-row { border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; gap: 10px; margin: 0 10px 6px 0; cursor: pointer; }
+      .file-row { border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; gap: 10px; margin: 0 0 6px 0; cursor: pointer; }
       .file-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #ffffff; }
       .file-icon svg { width: 18px; height: 18px; }
       .file-meta { flex: 1; min-width: 0; }
@@ -627,7 +629,7 @@ function getAdminHTML() {
       @media (min-width: 900px) {
         .app { max-width: 1160px; }
         .folder-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        #fileSection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 0 10px 0 0; }
+        #fileSection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 0; }
         #fileSection .sec-title, #fileSection .batch-actions { grid-column: 1 / -1; }
         .file-item .file-row { margin: 0; }
         .file-item .file-actions { margin: -2px 0 0; }
@@ -645,9 +647,10 @@ function getAdminHTML() {
       </div>
       <div class="brand-row">
         <div>
-          <div class="brand">Widgets Disk</div>
+          <div class="brand">File Disk</div>
           <div class="usage" id="usageLine"></div>
         </div>
+        <button class="refresh-btn" onclick="window.location.reload()" title="刷新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
       </div>
       <div class="chips" id="chips">
         <button class="chip active" data-filter="all" onclick="setFilter('all')">全部</button>
