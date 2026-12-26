@@ -821,7 +821,14 @@ function getAdminHTML() {
         const segs = currentPath ? currentPath.split('/') : [];
         const root = document.createElement('a');
         root.textContent = '根目录';
-        root.onclick = function () { goToPath(''); };
+        root.onclick = function () {
+          currentPath = '';
+          currentFilter = 'folder';
+          document.querySelectorAll('#chips .chip').forEach(function (c) {
+            c.classList.toggle('active', c.getAttribute('data-filter') === 'folder');
+          });
+          loadFiles();
+        };
         el.appendChild(root);
         let acc = '';
         segs.forEach(function (s, i) {
