@@ -408,26 +408,26 @@ function getAdminHTML() {
     <title>文件管理控制台</title>
     <style>
       html { overscroll-behavior: none; }
-      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #eef3f9; margin: 0; padding: 0; color: #1f2937; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f7f7f8; margin: 0; padding: 0; color: #1f2937; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
       input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
       .app { max-width: 560px; margin: 0 auto; width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 6px 0 16px; box-sizing: border-box; }
 
       /* 搜索条 */
       .search-wrap { flex-shrink: 0; display: flex; align-items: center; background: #e6ebf2; border-radius: 999px; padding: 0 16px; }
       .search-wrap svg { width: 18px; height: 18px; flex-shrink: 0; color: #6b7280; }
-      .search-wrap input { flex: 1; min-width: 0; box-sizing: border-box; border: none; outline: none; background: transparent; padding: 13px 8px; font-size: 15px; color: #111827; text-align: center; }
+      .search-wrap input { flex: 1; min-width: 0; box-sizing: border-box; border: none; outline: none; background: transparent; padding: 9px 8px; font-size: 14px; color: #111827; text-align: center; }
       .search-wrap input::placeholder { color: #6b7280; }
 
       /* 品牌与用量 */
       .brand-row { display: flex; justify-content: space-between; align-items: flex-end; margin: 20px 4px 0; flex-shrink: 0; }
-      .brand { font-size: 27px; font-weight: 800; color: #111827; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
-      .brand svg { width: 26px; height: 26px; color: #ff5a3c; flex-shrink: 0; }
-      .usage { font-size: 13px; color: #6b7280; margin-top: 4px; }
+      .brand { font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+      .brand svg { width: 20px; height: 20px; color: #ff5a3c; flex-shrink: 0; }
+      .usage { font-size: 12px; color: #6b7280; margin-top: 4px; }
       .usage b { color: #ef4444; font-weight: 700; }
 
       /* 筛选 chips */
       .chips { display: flex; gap: 10px; margin: 16px 0 4px; flex-shrink: 0; }
-      .chip { border: 1px solid #e5e7eb; background: #ffffff; color: #374151; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+      .chip { border: 1px solid #e5e7eb; background: #ffffff; color: #374151; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
       .chip svg { width: 16px; height: 16px; }
       .chip.active { background: #ff5a3c; border-color: transparent; color: #ffffff; }
 
@@ -442,32 +442,32 @@ function getAdminHTML() {
 
       /* 滚动内容区 */
       .scroll-area { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: none; padding-bottom: 104px; }
-      .sec-title { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 700; color: #111827; margin: 20px 2px 12px; }
+      .sec-title { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 700; color: #111827; margin: 16px 2px 9px; }
       .sec-title .sec-more { font-size: 13px; font-weight: 500; color: #9ca3af; cursor: pointer; }
 
       /* 最近文件大卡 */
-      .recent-card { background: linear-gradient(135deg, #7db9f2, #4a90e2); border-radius: 22px; padding: 17px 22px; color: #ffffff; position: relative; overflow: hidden; cursor: pointer; margin: 0 10px 0 0; }
+      .recent-card { background: linear-gradient(135deg, #7db9f2, #4a90e2); border-radius: 16px; padding: 13px 16px; color: #ffffff; position: relative; overflow: hidden; cursor: pointer; margin: 0 10px 0 0; }
       .recent-card .rc-icon { opacity: 0.85; color: #ffffff; }
-      .recent-card .rc-icon svg { width: 34px; height: 34px; }
-      .recent-card .rc-name { font-size: 24px; font-weight: 800; margin-top: 34px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .recent-card .rc-icon svg { width: 26px; height: 26px; }
+      .recent-card .rc-name { font-size: 18px; font-weight: 800; margin-top: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
       .recent-card .rc-meta { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; }
       .recent-card .rc-sub { font-size: 12px; opacity: 0.85; line-height: 1.5; }
-      .recent-card .rc-open { background: #ffffff; color: #111827; border: none; border-radius: 999px; padding: 10px 22px; font-size: 14px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-      .rc-head h3 { font-size: 18px; font-weight: 800; color: #ffffff; margin: 0; }
+      .recent-card .rc-open { background: #ffffff; color: #111827; border: none; border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+      .rc-head h3 { font-size: 15px; font-weight: 800; color: #ffffff; margin: 0; }
       .rc-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
-      .rc-item { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.16); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+      .rc-item { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.16); border-radius: 12px; padding: 9px 12px; cursor: pointer; }
       .rc-item-icon { color: #ffffff; opacity: 0.9; flex-shrink: 0; display: flex; }
-      .rc-item-icon svg { width: 26px; height: 26px; }
+      .rc-item-icon svg { width: 20px; height: 20px; }
       .rc-item-meta { flex: 1; min-width: 0; }
-      .rc-item-name { font-size: 15px; font-weight: 700; color: #ffffff; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .rc-item-name { font-size: 14px; font-weight: 700; color: #ffffff; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
       .rc-item-sub { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 2px; }
 
       /* 文件夹卡片 */
       .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 10px 0 0; }
-      .folder-card { border-radius: 18px; padding: 18px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 62px; box-sizing: border-box; position: relative; }
+      .folder-card { border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 48px; box-sizing: border-box; position: relative; }
       .folder-card .fc-icon { flex-shrink: 0; color: #ffffff; display: flex; }
-      .folder-card .fc-icon svg { width: 26px; height: 26px; }
-      .folder-card .fc-name { font-weight: 700; color: #111827; font-size: 15px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex: 1; min-width: 0; }
+      .folder-card .fc-icon svg { width: 20px; height: 20px; }
+      .folder-card .fc-name { font-weight: 700; color: #111827; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex: 1; min-width: 0; }
       .folder-card .fc-count { font-size: 12px; color: #6b7280; flex-shrink: 0; }
       .folder-card .fc-more { background: none; border: none; color: #6b7280; font-size: 18px; cursor: pointer; padding: 4px; flex-shrink: 0; }
       .folder-card .fc-more.active { background: #dbeafe; color: #1d4ed8; border-radius: 8px; }
@@ -486,14 +486,14 @@ function getAdminHTML() {
       .folder-actions button { flex: 1; border: 1px solid #e5e7eb; background: #ffffff; border-radius: 12px; padding: 10px; font-size: 14px; font-weight: 600; color: #374151; cursor: pointer; }
 
       /* 文件行 */
-      .file-row { border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; margin: 0 10px 10px 0; cursor: pointer; }
-      .file-icon { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #ffffff; }
-      .file-icon svg { width: 22px; height: 22px; }
+      .file-row { border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; gap: 10px; margin: 0 10px 6px 0; cursor: pointer; }
+      .file-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #ffffff; }
+      .file-icon svg { width: 18px; height: 18px; }
       .file-meta { flex: 1; min-width: 0; }
-      .file-name { font-weight: 600; color: #111827; font-size: 15px; overflow: hidden; white-space: nowrap; }
+      .file-name { font-weight: 600; color: #111827; font-size: 14px; overflow: hidden; white-space: nowrap; }
       .fname-text { display: inline-block; will-change: transform; }
       .fname-text.scrolling { animation: fnameScroll 7s ease-in-out infinite alternate; }
-      .file-sub { font-size: 12px; color: #6b7280; margin-top: 3px; }
+      .file-sub { font-size: 12px; color: #9ca3af; margin-top: 2px; }
       .file-more { background: none; border: none; color: #9ca3af; font-size: 20px; cursor: pointer; padding: 6px 2px; flex-shrink: 0; }
       .file-more.active { background: #dbeafe; color: #1d4ed8; border-radius: 8px; }
       .file-row.t-img .file-more.active { background: #b3d1a8; color: #2d5a27; }
@@ -506,7 +506,7 @@ function getAdminHTML() {
       .file-row.t-other .file-more.active { background: #c3cad4; color: #1f2937; }
       .file-actions { display: none; margin: -2px 0 10px; padding: 12px 14px; background: #ffffff; border-radius: 18px; gap: 12px; justify-content: center; }
       .file-actions.open { display: flex; }
-      .act-btn { width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+      .act-btn { width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
       .act-btn svg { width: 20px; height: 20px; }
       .act-link { background: #dbeafe; color: #2563eb; }
       .act-dl { background: #dcfce7; color: #16a34a; }
@@ -543,9 +543,9 @@ function getAdminHTML() {
       /* 底部导航 */
       .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); box-sizing: border-box; }
       .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #6b7280; cursor: pointer; padding: 4px 10px; justify-self: center; }
-      .nav-item svg { width: 22px; height: 22px; }
+      .nav-item svg { width: 20px; height: 20px; }
       .nav-item span { font-size: 11px; font-weight: 600; }
-      .nav-plus { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #111827; background: transparent; color: #111827; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; justify-self: center; }
+      .nav-plus { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #111827; background: transparent; color: #111827; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; justify-self: center; }
       .nav-plus svg { width: 18px; height: 18px; }
 
       /* 底部动作菜单 */
