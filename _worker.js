@@ -362,12 +362,12 @@ function getLoginHTML() {
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="文件管理">
+    <meta name="apple-mobile-web-app-title" content="File Disk">
     <meta name="theme-color" content="#eef3f9">
     <link rel="apple-touch-icon" href="/icon-180.png?v=892bc065f8">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=892bc065f8">
     <link rel="manifest" href="/manifest.webmanifest?v=892bc065f8">
-    <title>登录 - 文件管理</title>
+    <title>登录 - File Disk</title>
     <style>
       body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #eef3f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
       .login-card { background: white; padding: 2.5rem 2rem; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); width: 100%; max-width: 320px; text-align: center; }
@@ -421,12 +421,12 @@ function getAdminHTML() {
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="文件管理">
+    <meta name="apple-mobile-web-app-title" content="File Disk">
     <meta name="theme-color" content="#eef3f9">
     <link rel="apple-touch-icon" href="/icon-180.png?v=892bc065f8">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=892bc065f8">
     <link rel="manifest" href="/manifest.webmanifest?v=892bc065f8">
-    <title>文件管理控制台</title>
+    <title>File Disk</title>
     <style>
       html { overscroll-behavior: none; }
       body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f7f7f8; margin: 0; padding: 0; color: #1f2937; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
