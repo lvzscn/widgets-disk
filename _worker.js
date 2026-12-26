@@ -363,7 +363,7 @@ function getLoginHTML() {
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="File Disk">
-    <meta name="theme-color" content="#eef3f9">
+    <meta name="theme-color" content="#f7f7f8">
     <link rel="apple-touch-icon" href="/icon-180.png?v=892bc065f8">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=892bc065f8">
     <link rel="manifest" href="/manifest.webmanifest?v=892bc065f8">
@@ -422,7 +422,7 @@ function getAdminHTML() {
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="File Disk">
-    <meta name="theme-color" content="#eef3f9">
+    <meta name="theme-color" content="#f7f7f8">
     <link rel="apple-touch-icon" href="/icon-180.png?v=892bc065f8">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=892bc065f8">
     <link rel="manifest" href="/manifest.webmanifest?v=892bc065f8">
@@ -608,7 +608,7 @@ function getAdminHTML() {
       .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 70; background: rgba(17,24,39,0.92); color: #ffffff; font-size: 14px; padding: 10px 18px; border-radius: 999px; white-space: nowrap; display: none; pointer-events: none; }
 
       /* 预览（原样保留） */
-      .preview-overlay { position: fixed; inset: 0; background: #eef3f9; z-index: 1000; display: none; flex-direction: column; padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+      .preview-overlay { position: fixed; inset: 0; background: #f7f7f8; z-index: 1000; display: none; flex-direction: column; padding-top: env(safe-area-inset-top); box-sizing: border-box; }
       .preview-overlay.open { display: flex; }
       .preview-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 24px; }
       .preview-title { font-weight: 600; color: #111827; overflow: hidden; white-space: nowrap; }
