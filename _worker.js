@@ -512,6 +512,7 @@ function getAdminHTML() {
       .file-row { border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; gap: 10px; margin: 0 0 6px 0; cursor: pointer; }
       .file-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #ffffff; }
       .file-icon svg { width: 18px; height: 18px; }
+      .file-icon img.thumb { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
       .file-meta { flex: 1; min-width: 0; }
       .file-name { font-weight: 600; color: #111827; font-size: 14px; overflow: hidden; white-space: nowrap; }
       .fname-text { display: inline-block; will-change: transform; }
@@ -1017,6 +1018,9 @@ function getAdminHTML() {
           }
           view.files.forEach(function (f, i) {
             const info = fileTypeInfo(f.name);
+            const iconHtml = (currentPath && info.cls === 't-img')
+              ? '<img class="thumb" loading="lazy" src="/widgets/' + encPath(f.full) + '" alt="">'
+              : info.icon;
             const isSel = selFiles.has(f.full);
             const selHtml = editMode ? '<span class="sel-box' + (isSel ? ' on' : '') + '">' + ICONS.check + '</span>' : '';
             const moreHtml = editMode ? '' : '<button class="file-more">⋮</button>';
@@ -1030,7 +1034,7 @@ function getAdminHTML() {
               <div class="file-item">
                 <div class="file-row \${info.cls}" data-idx="\${i}">
                   \${selHtml}
-                  <div class="file-icon">\${info.icon}</div>
+                  <div class="file-icon">\${iconHtml}</div>
                   <div class="file-meta">
                     <div class="file-name"><span class="fname-text">\${f.name}</span></div>
                     <div class="file-sub">\${fmtSize(f.size)} · \${new Date(f.time).toLocaleDateString()}</div>
