@@ -477,7 +477,7 @@ function getAdminHTML() {
       .recent-card .rc-sub { font-size: 12px; opacity: 0.85; line-height: 1.5; }
       .recent-card .rc-open { background: #ffffff; color: #111827; border: none; border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
       .rc-head h3 { font-size: 15px; font-weight: 800; color: #ffffff; margin: 0; }
-      .rc-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
+      .rc-list { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 12px; }
       .rc-item { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.16); border-radius: 12px; padding: 9px 12px; cursor: pointer; }
       .rc-item-icon { color: #ffffff; opacity: 0.9; flex-shrink: 0; display: flex; }
       .rc-item-icon svg { width: 20px; height: 20px; }
@@ -486,7 +486,7 @@ function getAdminHTML() {
       .rc-item-sub { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 2px; }
 
       /* 文件夹卡片 */
-      .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+      .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
       .folder-card { border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 48px; box-sizing: border-box; position: relative; }
       .folder-card .fc-icon { flex-shrink: 0; color: #ffffff; display: flex; }
       .folder-card .fc-icon svg { width: 20px; height: 20px; }
