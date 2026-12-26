@@ -486,7 +486,7 @@ function getAdminHTML() {
       .rc-item-sub { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 2px; }
 
       /* 文件夹卡片 */
-      .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+      .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; }
       .folder-card { border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 48px; box-sizing: border-box; position: relative; }
       .folder-card .fc-icon { flex-shrink: 0; color: #ffffff; display: flex; }
       .folder-card .fc-icon svg { width: 20px; height: 20px; }
