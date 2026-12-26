@@ -657,7 +657,7 @@ function getAdminHTML() {
         <button class="chip" data-filter="folder" onclick="setFilter('folder')"><svg viewBox="0 0 24 24" fill="#7bc7f9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>文件夹</button>
       </div>
       <div class="crumb-bar" id="crumbBar">
-        <button class="back-btn" id="backBtn" onclick="goUp()" style="display:none">&#8249;</button>
+        <button class="back-btn" id="backBtn" onclick="goUp()" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block"><path d="m14 16-4-4 4-4"/></svg></button>
         <div class="crumbs" id="crumbs"></div>
       </div>
       <div class="scroll-area" id="scrollArea">
