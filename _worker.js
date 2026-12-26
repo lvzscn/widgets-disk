@@ -845,6 +845,12 @@ function getAdminHTML() {
 
       function goToPath(p) {
         currentPath = p || '';
+        if (!currentPath) {
+          currentFilter = 'all';
+          document.querySelectorAll('#chips .chip').forEach(function (c) {
+            c.classList.toggle('active', c.getAttribute('data-filter') === 'all');
+          });
+        }
         if (currentPath) {
           currentFilter = 'folder';
           document.querySelectorAll('#chips .chip').forEach(function (c) {
