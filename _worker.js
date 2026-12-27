@@ -369,7 +369,7 @@ function getLoginHTML() {
     <link rel="manifest" href="/manifest.webmanifest?v=892bc065f8">
     <title>登录 - File Disk</title>
     <style>
-      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #eef3f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f7f7f8; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
       .login-card { background: white; padding: 2.5rem 2rem; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); width: 100%; max-width: 320px; text-align: center; }
       h2 { margin-top: 0; color: #111827; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
       .login-icon { width: 28px; height: 28px; }
@@ -434,7 +434,7 @@ function getAdminHTML() {
       .app { max-width: 560px; margin: 0 auto; width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 24px 0 24px; box-sizing: border-box; }
 
       /* 搜索条 */
-      .search-wrap { flex-shrink: 0; display: flex; align-items: center; background: #e6ebf2; border-radius: 999px; padding: 0 16px; }
+      .search-wrap { flex-shrink: 0; display: flex; align-items: center; background: #eeeeef; border-radius: 999px; padding: 0 16px; }
       .search-wrap svg { width: 18px; height: 18px; flex-shrink: 0; color: #6b7280; }
       .search-wrap input { flex: 1; min-width: 0; box-sizing: border-box; border: none; outline: none; background: transparent; padding: 9px 8px; font-size: 14px; color: #111827; text-align: center; }
       .search-wrap input::placeholder { color: #6b7280; }
@@ -619,7 +619,7 @@ function getAdminHTML() {
       .preview-body pre { margin: 0; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-all; font-family: ui-monospace, Menlo, Consolas, monospace; color: #1f2937; }
       .preview-body img { max-width: 100%; display: block; margin: 0 auto; }
       .preview-body.img-mode { padding: 16px 24px; overflow: hidden; }
-      .img-viewer { width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; background: #eef3f9; position: relative; border-radius: 20px; }
+      .img-viewer { width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; background: #f7f7f8; position: relative; border-radius: 20px; }
       .img-loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(0, 0, 0, 0.55); color: #ffffff; font-size: 13px; padding: 6px 14px; border-radius: 999px; pointer-events: none; z-index: 2; white-space: nowrap; }
       .img-viewer img { max-width: 100%; max-height: 100%; display: block; user-select: none; -webkit-user-select: none; will-change: transform; -webkit-backface-visibility: hidden; }
       .preview-urlbar { display: flex; align-items: center; gap: 8px; padding: 10px 24px; background-color: #f7f7f8; }
