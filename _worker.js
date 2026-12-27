@@ -639,6 +639,33 @@ function getAdminHTML() {
       .move-cancel { border: 1px solid #e5e7eb; background: #ffffff; color: #374151; }
       .move-ok { border: none; background: #3b82f6; color: #ffffff; }
 
+
+      /* 深色模式 */
+      html.dark body { background-color: #121212; color: #e5e7eb; }
+      html.dark .brand, html.dark .sec-title, html.dark .file-name, html.dark .folder-card .fc-name,
+      html.dark .crumbs .crumb-now, html.dark .move-title, html.dark .preview-title,
+      html.dark .search-wrap input, html.dark .storage-title { color: #f3f4f6; }
+      html.dark .usage, html.dark .crumbs, html.dark .folder-card .fc-count, html.dark .file-sub,
+      html.dark .move-file, html.dark .empty-state, html.dark .nav-item, html.dark .nav-plus,
+      html.dark .search-wrap svg, html.dark .search-wrap input::placeholder { color: #9ca3af; }
+      html.dark .search-wrap { background: #1f1f22; }
+      html.dark .chip, html.dark .edit-btn, html.dark .back-btn, html.dark .folder-actions button,
+      html.dark .move-cancel { background: #1f1f22; border-color: #2e2e33; color: #d1d5db; }
+      html.dark .chip.active { background: #ff5a3c; color: #ffffff; border-color: transparent; }
+      html.dark .file-item, html.dark .file-actions, html.dark .batch-actions,
+      html.dark .move-card, html.dark .action-sheet, html.dark .storage-card { background: #1c1c1f; }
+      html.dark .bottom-nav { background: #161618; border-top-color: #2a2a2e; }
+      html.dark .move-select { background: #26262a; border-color: #3a3a40; color: #f3f4f6; }
+      html.dark .preview-overlay, html.dark .img-viewer { background: #121212; }
+      html.dark .preview-urlbar { background: #1c1c1f; }
+      html.dark .preview-body pre { color: #e5e7eb; }
+      html.dark .sel-box { background: #26262a; border-color: #4b5563; }
+      html.dark .sheet-btn { background: #26262a; color: #f3f4f6; }
+      html.dark .sheet-cancel { background: #1c1c1f; color: #d1d5db; }
+      html.dark .theme-btn { color: #d1d5db; }
+      .theme-btn { background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px; display: flex; align-items: center; }
+      .theme-btn svg { width: 20px; height: 20px; }
+
       .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 70; background: rgba(17,24,39,0.92); color: #ffffff; font-size: 14px; padding: 10px 18px; border-radius: 999px; white-space: nowrap; display: none; pointer-events: none; }
 
       /* 预览（原样保留） */
@@ -1854,6 +1881,30 @@ function getAdminHTML() {
         });
         viewer.addEventListener('dblclick', function () { if (ready) toggleZoom(); });
       }
+
+      const THEME_ICONS = {
+        auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" stroke="none"/></svg>',
+        light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+        dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      };
+      function applyTheme() {
+        const mode = localStorage.getItem('fd-theme') || 'auto';
+        const dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        const btn = document.getElementById('themeBtn');
+        if (btn) btn.innerHTML = THEME_ICONS[mode];
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#121212' : '#f7f7f8');
+      }
+      function cycleTheme() {
+        const cur = localStorage.getItem('fd-theme') || 'auto';
+        const next = cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto';
+        localStorage.setItem('fd-theme', next);
+        applyTheme();
+        showToast(next === 'auto' ? '外观：跟随系统' : next === 'light' ? '外观：浅色' : '外观：深色');
+      }
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+      applyTheme();
 
       loadFiles();
     </script>
