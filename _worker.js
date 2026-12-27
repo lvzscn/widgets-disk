@@ -723,10 +723,10 @@ function getAdminHTML() {
   </head>
   <body>
     <div class="app">
-      <div class="search-wrap">
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><div class="search-wrap" style="flex:1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="searchInput" type="text" placeholder="Search" oninput="onSearch()"><button class="theme-btn" id="themeBtn" onclick="cycleTheme()" title="外观"></button>
-      </div>
+        <input id="searchInput" type="text" placeholder="Search" oninput="onSearch()">
+      </div><button class="theme-btn" id="themeBtn" onclick="cycleTheme()" title="外观"></button></div>
       <div class="brand-row">
         <div>
           <div class="brand">File Disk</div>
