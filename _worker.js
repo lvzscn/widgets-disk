@@ -1109,7 +1109,7 @@ function getAdminHTML() {
                   <span class="fc-icon">\${ICONS.folder}</span>
                   <span class="fc-name">\${d.name}</span>
                   <span class="fc-count">\${d.count} 个</span>
-                  \${d.full === '未分类' ? '' : '<button class="fc-more" data-fmore="' + i + '">⋮</button>'}
+                  \${d.full === '未分类' ? '<span style="width:14px;flex-shrink:0"></span>' : '<button class="fc-more" data-fmore="' + i + '">⋮</button>'}
                 </div>
               \`;
             });
