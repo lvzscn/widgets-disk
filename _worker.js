@@ -871,7 +871,16 @@ function getAdminHTML() {
       function goUp() {
         if (!currentPath) return;
         const i = currentPath.lastIndexOf('/');
-        goToPath(i === -1 ? '' : currentPath.slice(0, i));
+        if (i === -1) {
+          currentPath = '';
+          currentFilter = 'folder';
+          document.querySelectorAll('#chips .chip').forEach(function (c) {
+            c.classList.toggle('active', c.getAttribute('data-filter') === 'folder');
+          });
+          loadFiles();
+        } else {
+          goToPath(currentPath.slice(0, i));
+        }
       }
 
       function enterFolder(enc) { goToPath(enc ? decodeURIComponent(enc) : ''); }
