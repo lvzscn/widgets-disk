@@ -725,14 +725,14 @@ function getAdminHTML() {
     <div class="app">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="searchInput" type="text" placeholder="Search" oninput="onSearch()">
+        <input id="searchInput" type="text" placeholder="Search" oninput="onSearch()"><button class="theme-btn" id="themeBtn" onclick="cycleTheme()" title="外观"></button>
       </div>
       <div class="brand-row">
         <div>
           <div class="brand">File Disk</div>
           <div class="usage" id="usageLine"></div>
         </div>
-        <div style="display:flex;align-items:center;gap:6px"><button class="theme-btn" id="themeBtn" onclick="cycleTheme()" title="外观"></button><button class="refresh-btn" onclick="window.location.reload()" title="刷新"><img src="/icon-192.png?v=892bc065f8" alt="刷新"></button></div>
+        <div style="display:flex;align-items:center;gap:6px"><button class="refresh-btn" onclick="window.location.reload()" title="刷新"><img src="/icon-192.png?v=892bc065f8" alt="刷新"></button></div>
       </div>
       <div class="chips" id="chips">
         <button class="chip active" data-filter="all" onclick="setFilter('all')">全部</button>
