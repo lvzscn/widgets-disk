@@ -663,6 +663,8 @@ function getAdminHTML() {
       html.dark .sheet-btn { background: #26262a; color: #f3f4f6; }
       html.dark .sheet-cancel { background: #1c1c1f; color: #d1d5db; }
       html.dark .theme-btn { color: #d1d5db; }
+      html.dark .refresh-btn { background: #1f1f22; }
+      html.dark .refresh-btn img { opacity: 0.92; }
 
       html.dark .fc-c0 { background: #243528; }
       html.dark .fc-c1 { background: #3a331d; }
