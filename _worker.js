@@ -472,6 +472,7 @@ function getAdminHTML() {
       .search-wrap svg { width: 18px; height: 18px; flex-shrink: 0; color: #6b7280; }
       .search-wrap input { flex: 1; min-width: 0; box-sizing: border-box; border: none; outline: none; background: transparent; padding: 9px 8px; font-size: 14px; color: #111827; text-align: center; }
       .search-wrap input::placeholder { color: #6b7280; }
+      .search-wrap input:focus::placeholder { color: transparent; }
 
       /* 品牌与用量 */
       .brand-row { display: flex; justify-content: space-between; align-items: flex-start; margin: 20px 4px 0; flex-shrink: 0; min-height: 48px; }
