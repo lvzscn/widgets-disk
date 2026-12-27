@@ -216,6 +216,7 @@ export default {
     if (method === 'DELETE' && path.startsWith('/api/folder/')) {
       const folderPath = normalizeFolderPath(decodeURIComponent(path.replace('/api/folder/', '')));
       if (!folderPath) return Response.json({ error: '文件夹路径无效' }, { status: 400 });
+      if (folderPath === '未分类') return Response.json({ error: '「未分类」是系统文件夹，不能删除' }, { status: 403 });
       const all = await listAllFiles(env.FILE_DB);
       const targets = all.filter(function (f) { return isUnder(f.filename, folderPath); });
       for (const f of targets) {
@@ -231,6 +232,7 @@ export default {
       const oldPath = normalizeFolderPath(body.oldPath || '');
       const newPath = normalizeFolderPath(body.newPath || '');
       if (!oldPath || !newPath || oldPath === newPath) return Response.json({ error: '文件夹路径无效' }, { status: 400 });
+      if (oldPath === '未分类') return Response.json({ error: '「未分类」是系统文件夹，不能改名' }, { status: 403 });
       if (newPath.startsWith(oldPath + '/')) return Response.json({ error: '不能移到自身内部' }, { status: 400 });
       const all = await listAllFiles(env.FILE_DB);
       const targets = all.filter(function (f) { return isUnder(f.filename, oldPath); });
@@ -1044,7 +1046,7 @@ function getAdminHTML() {
                   <span class="fc-icon">\${ICONS.folder}</span>
                   <span class="fc-name">\${d.name}</span>
                   <span class="fc-count">\${d.count} 个</span>
-                  <button class="fc-more" data-fmore="\${i}">⋮</button>
+                  \${d.full === '未分类' ? '' : '<button class="fc-more" data-fmore="' + i + '">⋮</button>'}
                 </div>
               \`;
             });
