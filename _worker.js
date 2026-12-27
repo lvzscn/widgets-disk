@@ -522,14 +522,14 @@ function getAdminHTML() {
 
       /* 文件夹卡片 */
       .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; }
-      .folder-card { border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 56px; box-sizing: border-box; position: relative; }
+      .folder-card { border-radius: 14px; padding: 13px 12px; display: flex; align-items: center; gap: 7px; cursor: pointer; min-height: 56px; box-sizing: border-box; position: relative; }
       .folder-card .fc-icon { flex-shrink: 0; color: #111827; display: flex; }
       html.dark .folder-card .fc-icon { color: #f3f4f6; }
       html.dark .folder-card .fc-name { color: #f3f4f6; }
       .folder-card .fc-icon svg { width: 20px; height: 20px; }
       .folder-card .fc-name { font-weight: 700; color: #111827; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex: 1; min-width: 0; }
-      .folder-card .fc-count { font-size: 12px; color: #6b7280; flex-shrink: 0; }
-      .folder-card .fc-more { background: none; border: none; color: #6b7280; font-size: 18px; cursor: pointer; padding: 4px; flex-shrink: 0; }
+      .folder-card .fc-count { font-size: 11px; white-space: nowrap; color: #6b7280; flex-shrink: 0; }
+      .folder-card .fc-more { background: none; border: none; color: #6b7280; font-size: 18px; cursor: pointer; padding: 2px; flex-shrink: 0; }
       .folder-card .fc-more.active { background: #dbeafe; color: #1d4ed8; border-radius: 8px; }
       .folder-card.fc-c0 .fc-more.active { background: #b3d1a8; color: #2d5a27; }
       .folder-card.fc-c1 .fc-more.active { background: #f0d68a; color: #854d0e; }
@@ -686,7 +686,7 @@ function getAdminHTML() {
       .theme-btn { background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px; display: flex; align-items: center; }
       .theme-btn svg { width: 20px; height: 20px; }
 
-      .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 70; background: rgba(17,24,39,0.92); color: #ffffff; font-size: 14px; padding: 10px 18px; border-radius: 999px; white-space: nowrap; display: none; pointer-events: none; }
+      .toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translateX(-50%); z-index: 70; background: rgba(17,24,39,0.92); color: #ffffff; font-size: 14px; padding: 10px 18px; border-radius: 999px; white-space: nowrap; display: none; pointer-events: none; }
 
       /* 预览（原样保留） */
       .preview-overlay { position: fixed; inset: 0; background: #f7f7f8; z-index: 1000; display: none; flex-direction: column; padding-top: env(safe-area-inset-top); box-sizing: border-box; }
