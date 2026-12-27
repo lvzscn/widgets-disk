@@ -30,6 +30,13 @@ export default {
     }
 
 
+    if (method === 'GET' && path.startsWith('/thumb/')) {
+      const filename = decodeURIComponent(path.replace('/thumb/', ''));
+      const thumb = await env.FILE_KV.get('.thumb/' + filename, { type: 'arrayBuffer' });
+      if (thumb === null) return new Response('no thumb', { status: 404 });
+      return new Response(thumb, { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
+    }
+
     // PWA 资源（公开）：manifest 与应用图标
     if (method === "GET") {
       if (path === "/manifest.webmanifest") {
@@ -148,6 +155,10 @@ export default {
       const size = content.byteLength;
 
       await env.FILE_KV.put(filename, content);
+      const thumbFile = formData.get('thumb');
+      if (thumbFile && thumbFile.arrayBuffer) {
+        await env.FILE_KV.put('.thumb/' + filename, await thumbFile.arrayBuffer());
+      }
       await env.FILE_DB.prepare(
         "INSERT OR REPLACE INTO files (filename, size) VALUES (?, ?)"
       ).bind(filename, size).run();
@@ -155,10 +166,21 @@ export default {
       return Response.json({ success: true, filename });
     }
 
+    // API: 补传缩略图
+    if (method === 'POST' && path === '/api/thumb') {
+      const formData = await request.formData();
+      const target = (formData.get('path') || '').toString();
+      const thumbFile = formData.get('thumb');
+      if (!target || !thumbFile || !thumbFile.arrayBuffer) return new Response('参数无效', { status: 400 });
+      await env.FILE_KV.put('.thumb/' + target, await thumbFile.arrayBuffer());
+      return Response.json({ success: true });
+    }
+
     // API: 删除文件
     if (method === 'DELETE' && path.startsWith('/api/delete/')) {
       const filename = decodeURIComponent(path.replace('/api/delete/', ''));
       await env.FILE_KV.delete(filename);
+      await env.FILE_KV.delete('.thumb/' + filename);
       await env.FILE_DB.prepare("DELETE FROM files WHERE filename = ?").bind(filename).run();
 
       return Response.json({ success: true });
@@ -177,6 +199,16 @@ export default {
       await env.FILE_DB.prepare(
         "INSERT OR REPLACE INTO files (filename, size) VALUES (?, ?)"
       ).bind(marker, 0).run();
+      return Response.json({ success: true });
+    }
+
+    // API: 补传缩略图
+    if (method === 'POST' && path === '/api/thumb') {
+      const formData = await request.formData();
+      const target = (formData.get('path') || '').toString();
+      const thumbFile = formData.get('thumb');
+      if (!target || !thumbFile || !thumbFile.arrayBuffer) return new Response('参数无效', { status: 400 });
+      await env.FILE_KV.put('.thumb/' + target, await thumbFile.arrayBuffer());
       return Response.json({ success: true });
     }
 
@@ -565,7 +597,7 @@ function getAdminHTML() {
       .empty-state { text-align: center; padding: 40px 16px; color: #6b7280; font-size: 14px; }
 
       /* 底部导航 */
-      .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+      .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #ffffff; border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); box-sizing: border-box; }
       .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #6b7280; cursor: pointer; padding: 4px 10px; justify-self: center; }
       .nav-item svg { width: 20px; height: 20px; }
       .nav-item span { font-size: 11px; font-weight: 600; }
@@ -1035,7 +1067,7 @@ function getAdminHTML() {
           view.files.forEach(function (f, i) {
             const info = fileTypeInfo(f.name);
             const iconHtml = (currentPath && info.cls === 't-img')
-              ? '<img class="thumb" loading="lazy" src="/widgets/' + encPath(f.full) + '" alt="">'
+              ? '<img class="thumb" loading="lazy" data-full="' + String(f.full).replace(/"/g, '&quot;') + '" src="/thumb/' + encPath(f.full) + '" onerror="thumbFallback(this)" alt="">'
               : info.icon;
             const isSel = selFiles.has(f.full);
             const selHtml = editMode ? '<span class="sel-box' + (isSel ? ' on' : '') + '">' + ICONS.check + '</span>' : '';
@@ -1324,6 +1356,37 @@ function getAdminHTML() {
         if (n) uploadFile();
       }
 
+      async function makeThumbBlob(source) {
+        try {
+          const bmp = await createImageBitmap(source);
+          const scale = Math.min(1, 144 / Math.max(bmp.width, bmp.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(bmp.width * scale));
+          canvas.height = Math.max(1, Math.round(bmp.height * scale));
+          canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+          return await new Promise(function (r) { canvas.toBlob(r, 'image/webp', 0.8); });
+        } catch (e) { return null; }
+      }
+
+      const thumbBackfilling = new Set();
+      async function thumbFallback(img) {
+        const full = img.getAttribute('data-full');
+        img.onerror = null;
+        img.src = '/widgets/' + encPath(full);
+        if (!full || thumbBackfilling.has(full)) return;
+        thumbBackfilling.add(full);
+        try {
+          const res = await fetch('/widgets/' + encPath(full));
+          if (!res.ok) return;
+          const blob = await makeThumbBlob(await res.blob());
+          if (!blob) return;
+          const fd = new FormData();
+          fd.append('path', full);
+          fd.append('thumb', blob, 'thumb.webp');
+          await fetch('/api/thumb', { method: 'POST', body: fd });
+        } catch (e) {}
+      }
+
       async function uploadFile() {
         const fileInput = document.getElementById('fileInput');
         const files = Array.prototype.slice.call(fileInput.files);
@@ -1336,6 +1399,10 @@ function getAdminHTML() {
             const formData = new FormData();
             formData.append('file', files[i]);
             if (currentPath) formData.append('folder', currentPath);
+            if (/\.(png|jpe?g|gif|webp|bmp)$/i.test(files[i].name)) {
+              const tb = await makeThumbBlob(files[i]);
+              if (tb) formData.append('thumb', tb, 'thumb.webp');
+            }
             const res = await fetch('/api/upload', { method: 'POST', body: formData });
             if (res.ok) okCount++; else failed.push(files[i].name);
           } catch (e) { failed.push(files[i].name); }
