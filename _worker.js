@@ -440,12 +440,12 @@ function getAdminHTML() {
       .search-wrap input::placeholder { color: #6b7280; }
 
       /* 品牌与用量 */
-      .brand-row { display: flex; justify-content: space-between; align-items: center; margin: 20px 4px 0; flex-shrink: 0; }
+      .brand-row { display: flex; justify-content: space-between; align-items: flex-start; margin: 20px 4px 0; flex-shrink: 0; min-height: 48px; }
       .refresh-btn { background: none; border: none; color: #6b7280; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden; outline: none; }
       .refresh-btn img { width: 30px; height: 30px; border-radius: 8px; display: block; }
       .brand { font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
       .brand svg { width: 20px; height: 20px; color: #ff5a3c; flex-shrink: 0; }
-      .usage { font-size: 12px; color: #6b7280; margin-top: 4px; }
+      .usage { font-size: 12px; min-height: 16px; color: #6b7280; margin-top: 4px; }
       .usage b { color: #ef4444; font-weight: 700; }
 
       /* 筛选 chips */
