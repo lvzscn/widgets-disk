@@ -686,7 +686,7 @@ function getAdminHTML() {
       .theme-btn { background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px; display: flex; align-items: center; }
       .theme-btn svg { width: 20px; height: 20px; }
 
-      .toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translateX(-50%); z-index: 70; background: rgba(17,24,39,0.92); color: #ffffff; font-size: 14px; padding: 10px 18px; border-radius: 999px; white-space: nowrap; display: none; pointer-events: none; }
+      .toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translateX(-50%); z-index: 70; background: rgba(17,24,39,0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #ffffff; font-size: 14px; padding: 10px 18px; border-radius: 999px; white-space: nowrap; display: none; pointer-events: none; }
 
       /* 预览（原样保留） */
       .preview-overlay { position: fixed; inset: 0; background: #f7f7f8; z-index: 1000; display: none; flex-direction: column; padding-top: env(safe-area-inset-top); box-sizing: border-box; }
