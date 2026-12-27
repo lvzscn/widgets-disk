@@ -455,7 +455,7 @@ function getAdminHTML() {
       .chip.active { background: #ff5a3c; border-color: transparent; color: #ffffff; }
 
       /* 面包屑 */
-      .crumb-bar { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; flex-shrink: 0; min-height: 30px; }
+      .crumb-bar { display: flex; align-items: center; gap: 18px; margin: 10px 0 0; flex-shrink: 0; min-height: 30px; }
       .back-btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #e5e7eb; background: #ffffff; color: #374151; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; box-sizing: border-box; padding: 0; }
       .crumbs { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6b7280; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
       .crumbs::-webkit-scrollbar { display: none; }
