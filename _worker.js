@@ -521,7 +521,7 @@ function getAdminHTML() {
 
       /* 文件夹卡片 */
       .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; }
-      .folder-card { border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 48px; box-sizing: border-box; position: relative; }
+      .folder-card { border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 56px; box-sizing: border-box; position: relative; }
       .folder-card .fc-icon { flex-shrink: 0; color: #ffffff; display: flex; }
       .folder-card .fc-icon svg { width: 20px; height: 20px; }
       .folder-card .fc-name { font-weight: 700; color: #111827; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex: 1; min-width: 0; }
