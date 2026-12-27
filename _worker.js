@@ -663,6 +663,21 @@ function getAdminHTML() {
       html.dark .sheet-btn { background: #26262a; color: #f3f4f6; }
       html.dark .sheet-cancel { background: #1c1c1f; color: #d1d5db; }
       html.dark .theme-btn { color: #d1d5db; }
+
+      html.dark .fc-c0 { background: #243528; }
+      html.dark .fc-c1 { background: #3a331d; }
+      html.dark .fc-c2 { background: #1e2f45; }
+      html.dark .fc-c3 { background: #3d2431; }
+      html.dark .fc-c4 { background: #2c2745; }
+      html.dark .t-img { background: #22331f; } html.dark .t-img .file-icon { background: #4c7a4e; }
+      html.dark .t-vid { background: #2b2440; } html.dark .t-vid .file-icon { background: #6b5a96; }
+      html.dark .t-aud { background: #3d2431; } html.dark .t-aud .file-icon { background: #96506e; }
+      html.dark .t-pdf { background: #3d2222; } html.dark .t-pdf .file-icon { background: #96504c; }
+      html.dark .t-doc { background: #1e2f45; } html.dark .t-doc .file-icon { background: #4c6e96; }
+      html.dark .t-code { background: #2a2a2e; } html.dark .t-code .file-icon { background: #5b6470; }
+      html.dark .t-zip { background: #3a331d; } html.dark .t-zip .file-icon { background: #96793c; }
+      html.dark .t-other { background: #2a2a2e; } html.dark .t-other .file-icon { background: #5b6470; }
+      html.dark .recent-card { background: linear-gradient(135deg, #2c4a6e, #1f3a5c); }
       .theme-btn { background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px; display: flex; align-items: center; }
       .theme-btn svg { width: 20px; height: 20px; }
 
