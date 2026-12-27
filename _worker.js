@@ -523,10 +523,9 @@ function getAdminHTML() {
       /* 文件夹卡片 */
       .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; }
       .folder-card { border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 56px; box-sizing: border-box; position: relative; }
-      .folder-card .fc-icon { flex-shrink: 0; color: #111827; display: flex; }
-      html.dark .folder-card .fc-icon { color: #f3f4f6; }
+      .folder-card .fc-icon { flex-shrink: 0; color: #ffffff; display: flex; }
       .folder-card .fc-icon svg { width: 20px; height: 20px; }
-      .folder-card .fc-name { font-weight: 700; color: #111827; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex: 1; min-width: 0; }
+      .folder-card .fc-name { font-weight: 700; color: #ffffff; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex: 1; min-width: 0; }
       .folder-card .fc-count { font-size: 12px; color: #6b7280; flex-shrink: 0; }
       .folder-card .fc-more { background: none; border: none; color: #6b7280; font-size: 18px; cursor: pointer; padding: 4px; flex-shrink: 0; }
       .folder-card .fc-more.active { background: #dbeafe; color: #1d4ed8; border-radius: 8px; }
@@ -644,7 +643,7 @@ function getAdminHTML() {
 
       /* 深色模式 */
       html.dark body { background-color: #121212; color: #e5e7eb; }
-      html.dark .brand, html.dark .sec-title, html.dark .file-name, html.dark .folder-card .fc-name,
+      html.dark .brand, html.dark .sec-title, html.dark .file-name,
       html.dark .crumbs .crumb-now, html.dark .move-title, html.dark .preview-title,
       html.dark .search-wrap input, html.dark .storage-title { color: #f3f4f6; }
       html.dark .usage, html.dark .crumbs, html.dark .folder-card .fc-count, html.dark .file-sub,
