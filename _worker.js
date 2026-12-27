@@ -739,6 +739,18 @@ function getAdminHTML() {
       </div>
     </div>
 
+    <div class="move-modal" id="uploadModal" onclick="if(event.target===this)closeUploadPick()">
+      <div class="move-card">
+        <div class="move-title">上传到哪个文件夹？</div>
+        <div class="move-file">选好文件夹后，再选要上传的文件</div>
+        <select id="uploadSelect" class="move-select"></select>
+        <div class="move-btns">
+          <button class="move-cancel" onclick="closeUploadPick()">取消</button>
+          <button class="move-ok" onclick="confirmUploadPick()">选文件</button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast"></div>
     <input type="file" id="fileInput" accept="*/*" multiple style="display:none" onchange="onFilesChosen()">
 
@@ -1325,7 +1337,28 @@ function getAdminHTML() {
         document.getElementById('actionSheet').classList.remove('open');
         document.getElementById('sheetBackdrop').classList.remove('open');
       }
-      function pickFiles() { closeSheet(); document.getElementById('fileInput').click(); }
+      let uploadTargetFolder = '';
+      function pickFiles() {
+        closeSheet();
+        const sel = document.getElementById('uploadSelect');
+        sel.innerHTML = '';
+        getAllFolders().forEach(function (p) {
+          const opt = document.createElement('option');
+          opt.value = p;
+          opt.textContent = p;
+          sel.appendChild(opt);
+        });
+        sel.value = currentPath || '未分类';
+        document.getElementById('uploadModal').classList.add('open');
+      }
+      function closeUploadPick() {
+        document.getElementById('uploadModal').classList.remove('open');
+      }
+      function confirmUploadPick() {
+        uploadTargetFolder = document.getElementById('uploadSelect').value;
+        closeUploadPick();
+        document.getElementById('fileInput').click();
+      }
       function sheetCreateFolder() { closeSheet(); createFolder(); }
 
       function openStorage() {
@@ -1404,7 +1437,7 @@ function getAdminHTML() {
           try {
             const formData = new FormData();
             formData.append('file', files[i]);
-            if (currentPath) formData.append('folder', currentPath);
+            formData.append('folder', uploadTargetFolder || '未分类');
             if (/\.(png|jpe?g|gif|webp|bmp)$/i.test(files[i].name)) {
               const tb = await makeThumbBlob(files[i]);
               if (tb) formData.append('thumb', tb, 'thumb.webp');
