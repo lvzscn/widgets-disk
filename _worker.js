@@ -967,7 +967,11 @@ function getAdminHTML() {
           if (rest.indexOf('/') !== -1) { folderMap[rest.split('/')[0]] = true; return; }
           files.push({ name: rest, full: name, size: f.size, time: f.upload_time });
         });
-        let folders = Object.keys(folderMap).sort().map(function (fname) {
+        let folders = Object.keys(folderMap).sort(function (a, b) {
+          if (a === '未分类') return 1;
+          if (b === '未分类') return -1;
+          return a < b ? -1 : 1;
+        }).map(function (fname) {
           const full = prefix + fname;
           let count = 0;
           allFilesCache.forEach(function (f) {
