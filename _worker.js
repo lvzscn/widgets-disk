@@ -712,7 +712,7 @@ function getAdminHTML() {
           <div class="brand">File Disk</div>
           <div class="usage" id="usageLine"></div>
         </div>
-        <button class="refresh-btn" onclick="window.location.reload()" title="刷新"><img src="/icon-192.png?v=892bc065f8" alt="刷新"></button>
+        <div style="display:flex;align-items:center;gap:6px"><button class="theme-btn" id="themeBtn" onclick="cycleTheme()" title="外观"></button><button class="refresh-btn" onclick="window.location.reload()" title="刷新"><img src="/icon-192.png?v=892bc065f8" alt="刷新"></button></div>
       </div>
       <div class="chips" id="chips">
         <button class="chip active" data-filter="all" onclick="setFilter('all')">全部</button>
